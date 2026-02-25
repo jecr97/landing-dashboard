@@ -1,0 +1,43 @@
+archivos structue
+========================================
+PROJECT FOLDER STRUCTURE
+========================================
+
+BACKEND (Laravel)
+
+app/
+ ├── Http/Controllers/
+ ├── Models/
+ ├── Services/
+ ├── Helpers/
+
+routes/
+ └── api.php
+
+----------------------------------------
+
+FRONTEND (React)
+
+src/
+ ├── components/
+ ├── pages/
+ ├── modules/
+ ├── services/api/
+ ├── context/
+ ├── theme/
+ ├── layouts/
+
+----------------------------------------
+
+Each module must be isolated and reusable.
+
+Example modules:
+Auth
+Users
+Products
+Landing
+Orders
+
+----------------------------------------
+END OF FILE
+========================================

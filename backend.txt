@@ -1,0 +1,151 @@
+backend
+========================================
+LARAVEL BACKEND GLOBAL RULES
+PROJECT: ECOMMERCE + LANDING CMS
+========================================
+
+GENERAL PHILOSOPHY
+All code must be clean, modular, scalable and reusable.
+Each module must have its own Controller and Model.
+No monolithic controllers.
+
+----------------------------------------
+NAMING CONVENTIONS
+----------------------------------------
+
+Controllers:
+English names + plural
+Examples:
+UsersController
+ProductsController
+LandingController
+OrdersController
+
+Models:
+Singular English names
+User
+Product
+Order
+LandingBanner
+
+Methods:
+ALWAYS IN ENGLISH (camelCase)
+
+Examples:
+getUsers()
+getUserById()
+createProduct()
+updateLandingBanner()
+deleteOrder()
+
+----------------------------------------
+COMMENT FORMAT (MANDATORY)
+----------------------------------------
+
+Every method must start with a Spanish uppercase comment.
+
+Example:
+
+// OBTIENE TODOS LOS USUARIOS
+public function getUsers()
+
+// CREA UN NUEVO PRODUCTO
+public function createProduct()
+
+Short, clear, uppercase Spanish description.
+
+----------------------------------------
+STANDARD JSON RESPONSE STRUCTURE
+----------------------------------------
+
+ALL responses must follow this structure.
+
+SUCCESS RESPONSE:
+
+return response()->json([
+    'title' => 'Consulta exitosa',
+    'text'  => 'Operación realizada correctamente',
+    'icon'  => 'success',
+    'data'  => $data
+], 200);
+
+
+ERROR RESPONSE:
+
+catch (\Exception $e) {
+    return response()->json([
+        'title' => 'Error al consultar información',
+        'text'  => $e->getMessage(),
+        'icon'  => 'error',
+        'data'  => $request->all() ?? null
+    ], 500);
+}
+
+This structure is mandatory because the frontend will use SweetAlert:
+Swal.fire(response.title, response.text, response.icon)
+
+----------------------------------------
+CONTROLLER COMMUNICATION RULE
+----------------------------------------
+
+Controllers CAN call methods from other Controllers when necessary.
+
+Example:
+ProductsController can call UsersController methods.
+
+Example use case:
+getProductsByUser()
+
+$usersController = new UsersController();
+$user = $usersController->getUserById($userId);
+
+This rule promotes reusability and modularity.
+
+----------------------------------------
+MODULE STRUCTURE
+----------------------------------------
+
+Each module MUST have:
+
+Controller:
+app/Http/Controllers/ProductsController.php
+
+Model:
+app/Models/Product.php
+
+Routes:
+routes/api.php grouped by module.
+
+----------------------------------------
+DATABASE ACCESS RULE
+----------------------------------------
+
+NO raw SQL unless strictly necessary.
+Use Eloquent ORM.
+
+----------------------------------------
+FILE UPLOAD RULE
+----------------------------------------
+
+All images/files must be stored using Laravel Storage.
+
+storage/app/public
+
+Never store files directly in public/.
+
+----------------------------------------
+PERMISSIONS & SECURITY
+----------------------------------------
+
+All routes must be protected by middleware:
+
+auth:sanctum
+permission:module_permission
+
+Example:
+permission:manage_products
+permission:manage_landing
+
+----------------------------------------
+END OF BACKEND RULES
+----------------------------------------

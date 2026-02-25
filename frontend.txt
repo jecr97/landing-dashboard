@@ -1,0 +1,136 @@
+frontend
+========================================
+REACT FRONTEND GLOBAL RULES
+PROJECT: ECOMMERCE + LANDING CMS
+========================================
+
+GENERAL PHILOSOPHY
+The UI must be MODERN, CREATIVE and VISUALLY ATTRACTIVE.
+Avoid generic admin templates.
+Design must feel premium and modern.
+
+Inspiration sources:
+Stripe
+Shopify
+Apple
+Notion
+Framer
+Webflow
+
+----------------------------------------
+FRONTEND ARCHITECTURE
+----------------------------------------
+
+React must be MODULAR and COMPONENT-BASED.
+
+Reusable components are mandatory.
+
+Examples:
+Button.jsx
+Card.jsx
+Modal.jsx
+Table.jsx
+Input.jsx
+ImageUploader.jsx
+
+Pages must be composed using reusable components.
+
+----------------------------------------
+THEME SYSTEM (MANDATORY)
+----------------------------------------
+
+The system MUST support:
+
+Light Mode ☀️
+Dark Mode 🌙
+
+Use global Theme Context.
+
+Colors must be centralized in a theme file.
+
+----------------------------------------
+DASHBOARD STRUCTURE
+----------------------------------------
+
+Dashboard must be dynamic based on permissions.
+
+Menu items must appear ONLY if user has permission.
+
+Example:
+manage_products → show Products module
+manage_users → show Users module
+manage_landing → show CMS Landing
+
+----------------------------------------
+LANDING PAGE SYSTEM
+----------------------------------------
+
+Landing page must be BLOCK-BASED.
+
+Each section is a reusable component.
+
+Examples:
+HeroSlider
+PromoBanner
+Testimonials
+Brands
+Newsletter
+VideoSection
+
+Landing must be rendered dynamically from API.
+
+----------------------------------------
+DESIGN STYLE
+----------------------------------------
+
+Use:
+• Large typography
+• Soft shadows
+• Rounded corners
+• Micro-interactions
+• Smooth animations
+• Clean spacing
+
+Avoid:
+• Old bootstrap-looking layouts
+• Boxy designs
+• Overcrowded screens
+
+UI must feel like a SaaS product.
+
+----------------------------------------
+ALERT SYSTEM
+----------------------------------------
+
+Use SweetAlert for all alerts.
+
+All alerts must read backend response:
+
+Swal.fire({
+  title: response.title,
+  text: response.text,
+  icon: response.icon
+})
+
+----------------------------------------
+CODE ORGANIZATION
+----------------------------------------
+
+src/
+  components/
+  pages/
+  modules/
+  services/api/
+  context/
+  theme/
+
+----------------------------------------
+REUSABILITY RULE
+----------------------------------------
+
+Before creating a new component:
+Check if it can be reused.
+
+----------------------------------------
+END OF FRONTEND RULES
+----------------------------------------

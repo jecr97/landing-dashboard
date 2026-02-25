@@ -1,0 +1,194 @@
+=====================================================
+DATABASE GLOBAL RULES
+PROJECT: ECOMMERCE + LANDING CMS + DASHBOARD
+=====================================================
+
+GENERAL PHILOSOPHY
+The database must be clean, scalable and consistent.
+All tables must follow the SAME naming convention.
+
+The system is designed for future SaaS scalability.
+
+-----------------------------------------------------
+TABLE NAMING CONVENTION
+-----------------------------------------------------
+
+• Table names must be plural
+• First letter uppercase
+• No underscores
+• No snake_case
+• Clear and descriptive names
+
+Examples:
+Usuarios
+Roles
+Productos
+Pedidos
+LandingBloques
+
+❌ Wrong:
+user_roles
+tbl_products
+landing_blocks
+
+-----------------------------------------------------
+COLUMN NAMING CONVENTION
+-----------------------------------------------------
+
+Columns must follow PascalCase.
+
+Rules:
+• First word capitalized
+• Next words capitalized
+• No underscores
+
+Examples:
+IdUsuario
+FechaCreacion
+IdProducto
+NombreCompleto
+
+❌ Wrong:
+id_usuario
+created_at
+product_id
+
+-----------------------------------------------------
+PRIMARY KEYS
+-----------------------------------------------------
+
+Every table MUST contain:
+
+Id  (Primary Key AutoIncrement)
+
+Example:
+Id INT AUTO_INCREMENT PRIMARY KEY
+
+-----------------------------------------------------
+STATUS FIELD (MANDATORY)
+-----------------------------------------------------
+
+Every main table must include:
+
+Status
+Type: TINYINT
+Values:
+0 = Inactivo
+1 = Activo
+
+This allows soft enable/disable without deleting data.
+
+-----------------------------------------------------
+DATE FIELD (MANDATORY)
+-----------------------------------------------------
+
+Every table must include:
+
+Fecha
+Type: TIMESTAMP
+Default: CURRENT_TIMESTAMP
+
+This represents record creation date.
+
+-----------------------------------------------------
+FOREIGN KEYS RULE
+-----------------------------------------------------
+
+Foreign keys must be named:
+
+Id + TableNameWithoutPlural
+
+Examples:
+
+Usuarios → IdUsuario
+Productos → IdProducto
+Roles → IdRol
+Pedidos → IdPedido
+
+Examples in pivot tables:
+UsuarioRol → IdUsuario, IdRol
+RolPermiso → IdRol, IdPermiso
+
+-----------------------------------------------------
+PIVOT TABLE RULE
+-----------------------------------------------------
+
+Pivot tables must combine names:
+
+UsuarioRol
+RolPermiso
+CarritoItems
+PedidoItems
+
+They must contain:
+Id
+Foreign keys
+Fecha
+
+Pivot tables DO NOT require Status field.
+
+-----------------------------------------------------
+IMAGE STORAGE RULE
+-----------------------------------------------------
+
+Images must be stored as VARCHAR paths.
+
+Examples:
+Imagen
+Avatar
+Logo
+
+Do NOT store binary files in database.
+
+-----------------------------------------------------
+TEXT FIELDS RULE
+-----------------------------------------------------
+
+Use appropriate types:
+
+Short text → VARCHAR
+Long descriptions → TEXT
+Money → DECIMAL(10,2)
+Booleans → TINYINT
+
+-----------------------------------------------------
+ENUMS RULE
+-----------------------------------------------------
+
+Avoid ENUM type.
+Use VARCHAR or reference tables instead.
+
+This allows flexibility and future changes.
+
+-----------------------------------------------------
+SOFT DELETE RULE
+-----------------------------------------------------
+
+Do NOT use Laravel SoftDeletes.
+
+Use Status = 0 instead.
+
+-----------------------------------------------------
+FUTURE SCALABILITY RULE
+-----------------------------------------------------
+
+Database must be ready for:
+
+• Multi-company mode (future)
+• Multi-vendor marketplace
+• Shipping module
+• Payment providers
+• Analytics
+
+Do NOT create rigid structures.
+
+-----------------------------------------------------
+FINAL PRINCIPLE
+-----------------------------------------------------
+
+The database must allow growth without refactoring.
+
+Consistency is mandatory.
+
+END OF FILE
+=====================================================

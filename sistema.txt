@@ -1,0 +1,263 @@
+principal
+-----------------------------------------------------
+BACKEND ARCHITECTURE CONTEXT
+-----------------------------------------------------
+
+This project is API-ONLY.
+
+Laravel will NOT use Blade or traditional MVC views.
+
+• routes/web.php is removed.
+• The system works entirely through routes/api.php.
+• Frontend (React) consumes the API.
+
+Authentication will be handled using Laravel Sanctum.
+
+All protected routes must use:
+
+auth:sanctum middleware.
+
+The backend is responsible ONLY for:
+• Business logic
+• Database operations
+• Authentication
+• Authorization
+• JSON responses
+
+No server-rendered views are allowed.
+
+Frontend and backend are completely separated.
+
+-----------------------------------------------------
+END OF BACKEND CONTEXT
+-----------------------------------------------------
+
+=====================================================
+PROJECT MASTER CONTEXT
+ECOMMERCE + LANDING CMS + DASHBOARD (SCALABLE SaaS)
+=====================================================
+
+GENERAL VISION
+This project is a MODERN ECOMMERCE PLATFORM with CMS Landing and Role-Based Dashboard.
+
+The system will be developed STEP BY STEP.
+It will start as a functional MVP (70% of the final vision) but must be built in a way that allows future expansion WITHOUT REFACTORING the architecture.
+
+This project is designed to be SELLABLE and SCALABLE.
+
+Future vision includes:
+• QR pickup validation
+• WhatsApp bot integration
+• Multi-vendor marketplace
+• Shipping module
+• SaaS multi-company mode
+
+Architecture must ALWAYS be modular and extensible.
+
+-----------------------------------------------------
+CURRENT MVP GOAL
+-----------------------------------------------------
+
+The first version allows:
+
+• Modern Landing Page editable from Dashboard
+• Role-based Admin Dashboard
+• Product catalog
+• Shopping cart
+• Checkout without shipping (pickup only)
+• QR code generation after purchase
+• Inventory discount when QR is scanned
+• System prepared for future growth
+
+Shipping will NOT be implemented yet, but database and architecture must allow it in the future.
+
+-----------------------------------------------------
+PURCHASE FLOW (CURRENT MVP)
+-----------------------------------------------------
+
+Customer flow:
+
+1) Customer browses Landing
+2) Customer adds products to cart
+3) Customer completes checkout
+4) System generates order
+5) System generates QR code
+6) Customer receives QR confirmation
+7) At pickup, QR is scanned in Admin Dashboard
+8) System marks order as delivered
+9) Inventory is discounted
+10) QR becomes invalid (one-time use)
+
+This is a PICKUP-BASED ecommerce model (for now).
+
+-----------------------------------------------------
+FUTURE MODULES (NOT MVP BUT MUST BE SUPPORTED)
+-----------------------------------------------------
+
+• Shipping integration
+• Order tracking
+• WhatsApp bot for support and order status
+• Multi-vendor marketplace
+• Analytics dashboard
+• Email notifications
+• Marketing automation
+
+The system must be designed so these modules can be added without breaking the architecture.
+
+-----------------------------------------------------
+DEVELOPMENT ORDER (VERY IMPORTANT)
+-----------------------------------------------------
+
+The system will be developed in phases.
+
+DO NOT skip steps.
+Each phase must be completed before the next.
+
+-----------------------------------------------------
+PHASE 1 — AUTH + ROLES + PERMISSIONS
+-----------------------------------------------------
+
+Goal:
+Secure role-based system.
+
+Modules:
+• Login / Logout
+• Roles & Permissions
+• Dynamic dashboard menu
+• Route protection (backend + frontend)
+
+Roles:
+Admin
+ContentManager
+
+This phase enables secure access to the dashboard.
+
+-----------------------------------------------------
+PHASE 2 — DASHBOARD BASE
+-----------------------------------------------------
+
+Create the Admin Dashboard UI using FRONTEND_UI_RULES.txt.
+
+Includes:
+• Sidebar (dynamic by permissions)
+• Topbar
+• Theme switch (Dark / Light)
+• Reusable components
+• Base layout
+
+No business modules yet.
+
+-----------------------------------------------------
+PHASE 3 — USER PROFILE MODULE
+-----------------------------------------------------
+
+Users must manage their own account.
+
+Features:
+• Edit profile
+• Change password
+• Update personal data
+
+Future expansion:
+• 2FA authentication
+• Notifications
+• Activity logs
+
+-----------------------------------------------------
+PHASE 4 — LANDING CMS MODULE
+-----------------------------------------------------
+
+Editable landing page from dashboard.
+
+Admin and ContentManager can:
+• Manage hero slider
+• Manage promotional banners
+• Manage landing blocks order
+• Upload images
+
+Future expansion:
+• Testimonials
+• Video sections
+• Newsletter integration
+
+Landing must be BLOCK-BASED and dynamic.
+
+-----------------------------------------------------
+PHASE 5 — PRODUCT CATALOG MODULE
+-----------------------------------------------------
+
+Admin manages store catalog.
+
+Features:
+• Categories
+• Brands
+• Products
+• Product images
+
+Future expansion:
+• Product variants
+• Multi-vendor products
+• Digital products
+
+-----------------------------------------------------
+PHASE 6 — SHOPPING CART MODULE
+-----------------------------------------------------
+
+Features:
+• Add to cart
+• Persistent cart
+• Cart summary
+• Totals calculation
+
+Future expansion:
+• Coupons
+• Discounts
+• Bundles
+
+-----------------------------------------------------
+PHASE 7 — CHECKOUT MODULE
+-----------------------------------------------------
+
+Pickup-only checkout.
+
+Features:
+• Address selection (future shipping)
+• Payment method placeholder
+• Order creation
+• QR code generation
+
+Future expansion:
+• Online payments
+• Shipping calculation
+
+-----------------------------------------------------
+PHASE 8 — QR PICKUP MODULE
+-----------------------------------------------------
+
+Admin scans QR from dashboard.
+
+Features:
+• Validate QR
+• Mark order delivered
+• Discount inventory
+• Disable QR after use
+
+Future expansion:
+• Pickup scheduling
+• Delivery confirmation
+
+-----------------------------------------------------
+FINAL NOTE
+-----------------------------------------------------
+
+This project is being built progressively.
+Every module must follow:
+
+BACKEND_RULES.txt
+FRONTEND_UI_RULES.txt
+DATABASE STRUCTURE
+
+The system must ALWAYS be modular, reusable and scalable.
+
+END OF FILE
+=====================================================
